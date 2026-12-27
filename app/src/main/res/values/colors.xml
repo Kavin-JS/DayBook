@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="paper">#FBF8F2</color>
+    <color name="ic_bg_ledger">#2B6777</color>
+    <color name="ic_bg_rupee">#1D3F5E</color>
+    <color name="ic_bg_ring">#8A3B1E</color>
+    <color name="ic_bg_ruled">#F2EEE4</color>
+    <color name="ic_bg_monogram">#2B2A27</color>
+</resources>

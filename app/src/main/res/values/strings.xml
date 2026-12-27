@@ -1,0 +1,59 @@
+<resources>
+    <string name="app_name">FinanceApp</string>
+    <string name="shortcut_add_short">Add payment</string>
+    <string name="shortcut_add_long">Add a payment</string>
+    <string name="shortcut_import_short">Import</string>
+    <string name="shortcut_import_long">Import a statement</string>
+
+    <!-- Auto-capture -->
+    <string name="capture_title">Auto-capture</string>
+    <string name="capture_state_on">Auto-capture is on</string>
+    <string name="capture_state_off">Auto-capture is off</string>
+    <string name="capture_state_needs_access">One more step: allow notification access</string>
+    <string name="capture_last_heard">Last payment read: %1$s</string>
+    <string name="capture_none_yet">No payment read yet</string>
+    <string name="capture_disclosure_title">What auto-capture does</string>
+    <string name="capture_disclosure_body">%1$s reads the notifications of the apps you choose below, such as Google Pay and your messages app. It looks for payments and saves only the amount, the name and the date. Everything else is ignored and never saved. All of this stays on your phone and nothing is sent anywhere. You can turn it off at any time.</string>
+    <string name="capture_enable_button">Agree and turn on</string>
+    <string name="capture_access_hint">On the next screen, switch on %1$s. Then come back here.</string>
+    <string name="capture_open_access_button">Open the switch</string>
+    <string name="capture_restricted_hint">If the switch is greyed out, open the app info, tap the three dots at the top right, and choose Allow restricted settings. Android does this for apps installed outside Google Play.</string>
+    <string name="capture_open_app_info">Open app info</string>
+    <string name="capture_watch_title">What to watch</string>
+    <string name="capture_watch_hint">Only these apps are read. Bank SMS come through your messages app.</string>
+    <string name="capture_keep_title">Keep it running</string>
+    <string name="capture_keep_default">Some phones stop background apps to save battery. Set this app\'s battery use to Unrestricted so it keeps reading payments.</string>
+    <string name="capture_battery_button">Open battery settings</string>
+    <string name="capture_auto_title">Add confident payments automatically</string>
+    <string name="capture_auto_hint">When this is off, every payment waits in Review until you approve it.</string>
+    <string name="capture_try_title">Try a message</string>
+    <string name="capture_try_hint">Paste a bank SMS or an app notification to see how it is read. Nothing is saved.</string>
+    <string name="capture_try_placeholder">Paste a message here</string>
+    <string name="capture_try_out">money out</string>
+    <string name="capture_try_in">money in</string>
+    <string name="capture_try_ok">Read as %1$s of %2$s, %3$s. Confidence %4$d out of 100.</string>
+    <string name="capture_try_no">Not a payment: %1$s.</string>
+    <string name="capture_off_button">Turn off auto-capture</string>
+    <string name="capture_off_hint">To remove access completely, also switch it off in your phone\'s notification access settings.</string>
+
+    <string name="review_title">Review</string>
+    <string name="review_empty">Nothing to review. Payments that need a look will appear here.</string>
+    <string name="review_intro">These payments were read from notifications but need your confirmation.</string>
+    <string name="review_add">Add</string>
+    <string name="review_ignore">Ignore</string>
+    <string name="review_add_all">Add all</string>
+    <string name="review_money_out">Money out</string>
+    <string name="review_money_in">Money in</string>
+
+    <string name="banner_enable_title">Turn on auto-capture</string>
+    <string name="banner_enable_body">New payments will appear here by themselves, with nothing to download.</string>
+    <string name="banner_enable_button">Set up</string>
+    <string name="banner_review_one">1 payment needs a look</string>
+    <string name="banner_review_many">%1$d payments need a look</string>
+    <string name="banner_review_button">Review</string>
+    <string name="empty_title">Nothing here yet</string>
+    <string name="empty_body">Turn on auto-capture and new payments appear here by themselves. You can also import a bank statement, or restore a backup from Settings.</string>
+    <string name="empty_note">Everything stays on this phone and nothing is ever uploaded.</string>
+    <string name="empty_capture_button">Turn on auto-capture</string>
+    <string name="empty_import_button">Import a statement instead</string>
+</resources>

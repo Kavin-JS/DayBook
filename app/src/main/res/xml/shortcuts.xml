@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="add_payment"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_add"
+        android:shortcutShortLabel="@string/shortcut_add_short"
+        android:shortcutLongLabel="@string/shortcut_add_long">
+        <intent
+            android:action="com.example.financeapp.ADD_PAYMENT"
+            android:targetPackage="com.example.financeapp"
+            android:targetClass="com.example.financeapp.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="import_statement"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_import"
+        android:shortcutShortLabel="@string/shortcut_import_short"
+        android:shortcutLongLabel="@string/shortcut_import_long">
+        <intent
+            android:action="com.example.financeapp.IMPORT"
+            android:targetPackage="com.example.financeapp"
+            android:targetClass="com.example.financeapp.MainActivity" />
+    </shortcut>
+</shortcuts>
