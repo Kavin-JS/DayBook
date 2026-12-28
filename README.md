@@ -17,6 +17,15 @@ The code and the app itself still use the working name `FinanceApp`.
 </p>
 
 <p align="center">
+  <img src="docs/screenshots/home.png" alt="Today screen with the street of categories" width="24%">
+  <img src="docs/screenshots/payments.png" alt="Payments list" width="24%">
+  <img src="docs/screenshots/plan.png" alt="Month forecast and budgets" width="24%">
+  <img src="docs/screenshots/insights.png" alt="Insights: where the money went" width="24%">
+</p>
+
+<p align="center"><sub>Today, Payments, Plan and Insights, filled with made-up payments.</sub></p>
+
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/card-1.svg">
     <img src=".github/readme/light/card-1.svg" alt="Reads bank statements: PDF, CSV, Excel and Word files. Importing the same file twice skips duplicates." width="49%">
