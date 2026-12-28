@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.windowInsetsTopHeight
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -177,7 +178,8 @@ fun HomeScreen(
     }
 
     // The header colour runs up behind the clock and battery.
-    Box(Modifier.fillMaxWidth().windowInsetsTopHeight(WindowInsets.statusBars).background(LocalTokens.current.sky))
+    // wrapContentHeight: the Surface forces full height, which would centre this strip mid-screen.
+    Box(Modifier.wrapContentHeight(Alignment.Top).fillMaxWidth().windowInsetsTopHeight(WindowInsets.statusBars).background(LocalTokens.current.sky))
     Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
         when (screen) {
             Screen.CAPTURE -> CaptureSetupScreen(
