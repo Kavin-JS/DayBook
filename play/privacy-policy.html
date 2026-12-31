@@ -5,16 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy policy and terms</title>
 <style>
-  :root { --paper:#fbf8f2; --ink:#2a2320; --muted:#6a5c54; --accent:#a83f28; --rule:#e5dccb; }
-  @media (prefers-color-scheme: dark) { :root { --paper:#1b1613; --ink:#f1e8da; --muted:#b8a99d; --accent:#eb9a7f; --rule:#352c26; } }
-  body { margin:0; background:var(--paper); color:var(--ink); font:18px/1.6 system-ui, sans-serif; }
-  main { max-width:44rem; margin:0 auto; padding:2rem 1rem 4rem; }
-  h1, h2 { font-family:system-ui, sans-serif; line-height:1.25; }
-  h1 { font-size:1.9rem; margin-bottom:.25rem; }
-  h2 { font-size:1.3rem; margin-top:2.2rem; padding-top:1rem; border-top:1px solid var(--rule); }
-  p.meta { color:var(--muted); margin-top:0; }
-  a { color:var(--accent); }
-  li { margin:.35rem 0; }
+  /* A page from the money diary: ledger paper, a red margin rule, no web fonts (nothing is requested from anywhere). */
+  :root { --paper:#fbf8f2; --ink:#2a2320; --muted:#6a5c54; --accent:#a83f28; --rule:#e5dccb; --desk:#3a2a24; --note:#f6e9c8; color-scheme:light; }
+  @media (prefers-color-scheme: dark) { :root { --paper:#1b1613; --ink:#f1e8da; --muted:#b8a99d; --accent:#eb9a7f; --rule:#352c26; --desk:#0e0b09; --note:#2e2618; color-scheme:dark; } }
+  body { margin:0; padding:2.5rem 1rem; background:var(--desk); color:var(--ink); font:18px/32px Charter, "Iowan Old Style", "Palatino Linotype", Georgia, serif; }
+  main { max-width:48rem; margin:0 auto; padding:64px 40px 64px 96px; box-sizing:border-box;
+    background:linear-gradient(90deg, transparent 63px, var(--accent) 63px, var(--accent) 65px, transparent 65px, transparent 69px, var(--accent) 69px, var(--accent) 70px, transparent 70px) var(--paper);
+    border-radius:4px 14px 14px 4px; box-shadow:0 24px 60px rgba(0,0,0,.35); overflow-wrap:break-word; }
+  h1, h2 { font-weight:700; line-height:1.15; text-wrap:balance; }
+  h1 { font-size:clamp(2.4rem, 7vw, 4.2rem); letter-spacing:-.02em; margin:0 0 16px; }
+  h2 { font-size:1.45rem; margin:48px 0 16px; padding-bottom:8px; border-bottom:2px solid var(--ink); }
+  p.meta { color:var(--muted); margin:0; padding:10px 0; border-block:1px solid var(--rule); font:600 14px/24px ui-monospace, Menlo, Consolas, monospace; }
+  h1 + p.meta + h2 { border:0; margin-bottom:0; padding:20px 24px 4px; background:var(--note); color:var(--accent); }
+  h1 + p.meta + h2 + p { margin-top:0; padding:8px 24px 24px; background:var(--note); }
+  p { margin:16px 0; }
+  ul { list-style:none; margin:0; padding:0; }
+  li { padding:10px 0; border-bottom:1px solid var(--rule); }
+  a { color:var(--accent); text-underline-offset:3px; }
+  a:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+  @media (max-width:600px) {
+    body { padding:0; font-size:17px; line-height:28px; }
+    main { padding:40px 20px 48px 38px; border-radius:0;
+      background:linear-gradient(90deg, transparent 16px, var(--accent) 16px, var(--accent) 18px, transparent 18px, transparent 21px, var(--accent) 21px, var(--accent) 22px, transparent 22px) var(--paper); }
+    h1 + p.meta + h2 { padding:16px 16px 4px; }
+    h1 + p.meta + h2 + p { padding:8px 16px 16px; }
+  }
+  @media print { body { background:none; padding:0; } main { box-shadow:none; } }
 </style>
 </head>
 <body>
