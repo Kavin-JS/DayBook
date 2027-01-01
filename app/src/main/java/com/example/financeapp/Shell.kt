@@ -60,6 +60,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.YearMonth
@@ -89,7 +93,10 @@ internal fun TabBar(selected: AppTab, onSelect: (AppTab) -> Unit) {
                         .padding(top = 9.dp, bottom = 9.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Glyph(tab.icon, 24.dp, if (on) t.actionText else t.muted)
+                    val pill by animateColorAsState(if (on) t.actionText.copy(alpha = 0.14f) else Color.Transparent, label = "pill")
+                    Box(Modifier.clip(CircleShape).background(pill).padding(horizontal = 18.dp, vertical = 3.dp)) {
+                        Glyph(tab.icon, 24.dp, if (on) t.actionText else t.muted)
+                    }
                     Text(
                         tab.label,
                         style = MaterialTheme.typography.labelSmall,
@@ -133,7 +140,7 @@ internal fun MainShell(
             )
         }
         Box(Modifier.weight(1f)) {
-            when (tab) {
+            Crossfade(tab, animationSpec = tween(220), label = "tab") { shown -> when (shown) {
                 AppTab.HOME -> HomeTab(
                     state = state,
                     captureOn = captureOn,
@@ -155,7 +162,7 @@ internal fun MainShell(
                 AppTab.PLAN -> PlanTab(state, onSetBudget, onEditBudget, onAddGoal, onEditGoal, onContribute)
                 AppTab.INSIGHTS -> InsightsTab(state, vm, onShowPayments = { onTab(AppTab.PAYMENTS) })
                 AppTab.SETTINGS -> SettingsTab(state, lockEnabled, hideAmounts, captureOn, onImport, onMenu)
-            }
+            } }
         }
         TabBar(tab, onTab)
     }
@@ -326,12 +333,9 @@ private fun StreetHero(
             else WordAction("Back to today", onSky = true, onClick = onToday)
         }
         val amount = money(state.days[day]?.spent ?: 0.0)
-        Text(
-            amount,
-            style = if (amount.length > 8) MaterialTheme.typography.displayMedium else MaterialTheme.typography.displayLarge,
-            color = t.cream,
-            maxLines = 1,
-            modifier = Modifier.padding(horizontal = GUTTER)
+        Figure(
+            amount, t.cream, 104,
+            Modifier.padding(horizontal = GUTTER)
                 .clickable(onClickLabel = "Hide or show amounts", role = Role.Button, onClick = onToggleHide)
         )
         Text(
@@ -663,12 +667,7 @@ private fun SummaryCard(state: HomeState) {
     val t = LocalTokens.current
     val s = state.summary
     Column {
-        Text(
-            (if (s.net >= 0) "You kept " else "You overspent by ") + money(abs(s.net)),
-            style = MaterialTheme.typography.headlineSmall,
-            color = if (s.net >= 0) t.income else t.over,
-            modifier = Modifier.semantics { heading() }
-        )
+        BigFigure(if (s.net >= 0) "You kept" else "You overspent by", money(abs(s.net)), if (s.net >= 0) t.income else t.over)
         val change = state.spendingChange
         Text(
             money(s.income) + " came in and " + money(s.expenses) + " went out." +
@@ -696,11 +695,7 @@ private fun SummaryCard(state: HomeState) {
 
 @Composable
 private fun SettingsGroup(title: String, rows: @Composable ColumnScope.() -> Unit) {
-    Text(
-        title,
-        style = MaterialTheme.typography.titleMedium,
-        modifier = Modifier.padding(start = GUTTER, end = GUTTER, top = 22.dp, bottom = 2.dp).semantics { heading() }
-    )
+    Box(Modifier.padding(start = GUTTER, end = GUTTER, top = 18.dp)) { SectionHeader(title) }
     Column(content = rows)
 }
 

@@ -339,8 +339,8 @@ class FinanceViewModel(application: Application) : AndroidViewModel(application)
             .map { BudgetStatus(it.category, it.monthlyLimit, spentMap[it.category] ?: 0.0) }
             .sortedByDescending { it.fraction }
 
-        // Latest month (or the selected one) against the month before it.
-        val changeBase = selected ?: d.months.firstOrNull()
+        // The selected month against the one before it; "All time" totals have nothing to compare with.
+        val changeBase = selected
         val spendingChange = changeBase?.let { base ->
             val prev = base.minusMonths(1)
             val now = d.monthly[base]?.expenses ?: 0.0

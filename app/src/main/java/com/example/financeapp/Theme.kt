@@ -123,9 +123,9 @@ fun resolveDark(mode: ThemeMode, systemDark: Boolean): Boolean = when (mode) {
     ThemeMode.DARK -> true
 }
 
-/** Corners are nearly square, like a painted board. */
+/** Gently rounded, like an enamel sign. */
 internal object Radius {
-    val control = RoundedCornerShape(6.dp)
+    val control = RoundedCornerShape(12.dp)
 }
 
 /** Mukta, by Ek Type in Mumbai. SIL Open Font License. It also covers Hindi and Marathi for later languages. */

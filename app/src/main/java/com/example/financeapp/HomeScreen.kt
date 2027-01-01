@@ -431,8 +431,8 @@ internal fun DayBlock(date: LocalDate, list: List<Transaction>, onClick: (Transa
                 when (date) {
                     today -> "Today"
                     today.minusDays(1) -> "Yesterday"
-                    else -> Labels.weekday(date) + " " + Labels.dayMonth(date)
-                } + if (date.year != today.year) " ${date.year}" else "",
+                    else -> Labels.weekday(date) + " " + Labels.dayMonth(date) + if (date.year != today.year) " ${date.year}" else ""
+                },
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.weight(1f)
             )
@@ -446,7 +446,7 @@ internal fun DayBlock(date: LocalDate, list: List<Transaction>, onClick: (Transa
 internal fun PaymentRows(list: List<Transaction>, onClick: (Transaction) -> Unit) {
     list.forEach { p ->
         LedgerItem(
-            title = p.description,
+            title = Payee.name(p.description),
             detail = p.category,
             amount = moneyExact(p.amount),
             income = p.type == TransactionType.CREDIT,

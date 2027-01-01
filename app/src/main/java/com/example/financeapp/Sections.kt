@@ -242,10 +242,10 @@ private fun TrendChart(points: List<TrendPoint>, category: String?) {
 internal fun RecurringSection(items: List<RecurringPayment>) {
     if (items.isEmpty()) return
     val monthly = items.sumOf { it.monthlyAmount }
-    Section("Recurring payments", "About ${money(monthly)} a month across ${items.size} regular payees") {
+    Section("Recurring payments", "About ${money(monthly)} a month, ${money(monthly * 12)} a year. Cancel what you do not use under AutoPay in your UPI app.") {
         items.take(8).forEach { r ->
             LedgerItem(
-                r.label,
+                Payee.name(r.label),
                 "${r.every}, about ${money(r.typicalAmount)}, last paid ${Labels.dayShort(r.lastDate)}",
                 money(r.monthlyAmount) + "/mo"
             )
@@ -260,11 +260,10 @@ internal fun RecurringSection(items: List<RecurringPayment>) {
 internal fun ForecastSection(f: Forecast?, days: Map<LocalDate, DayTotal>, limit: Double) {
     if (f == null) return
     Column(Modifier.fillMaxWidth().padding(top = 10.dp)) {
-        Text(
-            "${Labels.monthName(f.month)} is heading for ${money(f.projected)}",
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.semantics { heading() }
-        )
+        // a few days cannot say where a month is going: rent on the 1st would be multiplied by 31
+        val early = f.month.lengthOfMonth() - f.daysLeft < 7
+        if (early) BigFigure("${Labels.monthName(f.month)} so far", money(f.spent))
+        else BigFigure("${Labels.monthName(f.month)} is heading for", money(f.projected))
         val left = f.budgetLeft
         val perDay = f.budgetPerDay
         Text(
@@ -277,8 +276,10 @@ internal fun ForecastSection(f: Forecast?, days: Map<LocalDate, DayTotal>, limit
             },
             style = MaterialTheme.typography.bodyLarge
         )
-        Spacer(Modifier.height(14.dp))
-        PaceChart(f, days, limit)
+        if (!early) {
+            Spacer(Modifier.height(14.dp))
+            PaceChart(f, days, limit)
+        }
     }
 }
 
@@ -380,7 +381,7 @@ internal fun InsightsSection(data: InsightsData, onPayee: (String) -> Unit) {
 
         if (data.biggest.isNotEmpty()) {
             Section("Biggest payments") {
-                data.biggest.forEach { b -> LedgerItem(b.description, Labels.dayMonth(b.date), money(b.amount)) }
+                data.biggest.forEach { b -> LedgerItem(Payee.name(b.description), Labels.dayMonth(b.date), money(b.amount)) }
             }
         }
 

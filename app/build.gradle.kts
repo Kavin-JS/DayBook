@@ -15,8 +15,8 @@ android {
         applicationId = "com.example.financeapp"
         minSdk = 26
         targetSdk = 35
-        versionCode = 16
-        versionName = "1.14.0"
+        versionCode = 17
+        versionName = "1.15.0"
     }
 
     // Release signing. Put your upload key details in keystore.properties (see PLAY_RELEASE_GUIDE.md).

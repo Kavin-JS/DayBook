@@ -14,6 +14,15 @@ class LogicTest {
     private fun ms(y: Int, m: Int, d: Int) =
         LocalDate.of(y, m, d).atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
 
+    @Test
+    fun findsThePayeeInsideANarration() {
+        assertEquals("Asha Rao", Payee.name("ABCD0/ASHA RAO/x1/asha1@okbank /UPI/123/UPI/Bank : ATM"))
+        assertEquals("Tea Stall", Payee.name("UPI/DR/123456/TEA STALL/SBIN/tea@ybl"))
+        assertEquals("City Metro", Payee.name("UPI-City Metro-metro@bank-123"))
+        assertEquals("Campus Canteen", Payee.name("Campus Canteen"))
+        assertEquals("UPI/123456", Payee.name("UPI/123456"))
+    }
+
     // ------------------------------------------------------------------ dates and amounts
 
     @Test
