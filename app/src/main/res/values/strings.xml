@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Nukkad</string>
+    <string name="app_name">DayBook</string>
     <string name="shortcut_add_short">Add payment</string>
     <string name="shortcut_add_long">Add a payment</string>
     <string name="shortcut_import_short">Import</string>
