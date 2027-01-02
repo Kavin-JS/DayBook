@@ -102,6 +102,8 @@ This is a hard rule for the project. The manifest removes the `INTERNET`, `ACCES
 
 To check a build: Build, Analyze APK, open `AndroidManifest.xml` and confirm there is no `INTERNET` permission.
 
+`./gradlew assembleLite` builds a version without auto-capture. Android's Play Protect may block a downloaded app that can read notifications; this one cannot. Sign it with the same key as the full app and it installs over it, keeping your payments.
+
 <a id="build-it"></a>
 
 <p align="center">

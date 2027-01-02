@@ -340,7 +340,7 @@ internal fun CaptureBanner(
     onSetUp: () -> Unit,
     onReview: () -> Unit
 ) {
-    if (!captureOn) {
+    if (AUTO_CAPTURE && !captureOn) {
         BannerStrip(
             title = stringResource(R.string.banner_enable_title),
             body = stringResource(R.string.banner_enable_body),

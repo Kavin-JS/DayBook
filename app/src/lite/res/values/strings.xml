@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_body">Import a bank statement, restore a backup from Settings, or add a payment from the Payments tab.</string>
+    <string name="empty_import_button">Import a statement</string>
+</resources>

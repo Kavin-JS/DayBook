@@ -112,8 +112,12 @@ internal fun AboutScreen(onBack: () -> Unit) {
             AboutLine("Your transactions, notes, payee rules, budgets, categories and savings goals are stored in a database on this phone and nowhere else.")
             AboutLine("The app does not have internet access. The permission is removed in the app itself, so it cannot send your data anywhere. Insights, forecasts and goals are all worked out on this phone.")
             AboutLine("There are no accounts, ads, analytics or tracking.")
-            AboutLine("Auto-capture is optional. When you turn it on, the app reads notifications from only the apps you choose, such as Google Pay and your messages app. It looks for payments, saves only the amount, the name and the date, and ignores everything else without saving it. It never reads other apps, and all of it stays on this phone.")
-            AboutLine("You can turn auto-capture off in the app at any time, and remove the access completely in your phone's notification access settings.")
+            if (AUTO_CAPTURE) {
+                AboutLine("Auto-capture is optional. When you turn it on, the app reads notifications from only the apps you choose, such as Google Pay and your messages app. It looks for payments, saves only the amount, the name and the date, and ignores everything else without saving it. It never reads other apps, and all of it stays on this phone.")
+                AboutLine("You can turn auto-capture off in the app at any time, and remove the access completely in your phone's notification access settings.")
+            } else {
+                AboutLine("This version of the app cannot read notifications. Payments come in only when you add them or import a statement.")
+            }
             AboutLine("A statement file is read once when you choose it. The app does not keep a copy of the file.")
             AboutLine("A PDF password you type is used for that import only and is not saved.")
             AboutLine("If the app ever crashes, a short error report is saved on this phone and shown at the next launch. It leaves the phone only if you copy it yourself.")

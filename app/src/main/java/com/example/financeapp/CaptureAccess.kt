@@ -6,6 +6,9 @@ import android.os.Build
 import android.provider.Settings
 import androidx.core.app.NotificationManagerCompat
 
+/** False in the lite build, which has no notification listener. */
+val AUTO_CAPTURE = BuildConfig.BUILD_TYPE != "lite"
+
 /** Everything about turning notification access on, kept in one place so setup stays simple. */
 object CaptureAccess {
     fun isGranted(context: Context): Boolean =

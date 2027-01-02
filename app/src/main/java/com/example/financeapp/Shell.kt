@@ -214,7 +214,7 @@ private fun HomeTab(
                     onRoom = onGoPlan, onToday = toToday, onShop = { onCategory(month, it) }
                 )
             }
-            if (!captureOn || state.pending.isNotEmpty()) {
+            if ((AUTO_CAPTURE && !captureOn) || state.pending.isNotEmpty()) {
                 item(key = "capture") {
                     Box(Modifier.padding(horizontal = GUTTER)) { CaptureBanner(captureOn, state.pending.size, onSetUpCapture, onReview) }
                 }
@@ -515,8 +515,10 @@ internal fun EmptyState(onImport: () -> Unit, onSetUpCapture: () -> Unit, enable
         Column(Modifier.padding(GUTTER)) {
             Text(stringResource(R.string.empty_body), style = MaterialTheme.typography.bodyLarge)
             Spacer(Modifier.height(20.dp))
-            SolidButton(stringResource(R.string.empty_capture_button), onClick = onSetUpCapture)
-            Spacer(Modifier.height(10.dp))
+            if (AUTO_CAPTURE) {
+                SolidButton(stringResource(R.string.empty_capture_button), onClick = onSetUpCapture)
+                Spacer(Modifier.height(10.dp))
+            }
             OutlinedButton(
                 onClick = onImport,
                 enabled = enabled,
@@ -559,7 +561,7 @@ private fun PaymentsTab(
             WordAction("Add", onSky = true) { onAdd() }
         }
         if (!state.hasAny) {
-            NothingYet("No payments yet. Turn on auto-capture, or import a bank statement.")
+            NothingYet(if (AUTO_CAPTURE) "No payments yet. Turn on auto-capture, or import a bank statement." else "No payments yet. Add one, or import a bank statement.")
             return@Column
         }
         LazyColumn(contentPadding = PaddingValues(start = GUTTER, end = GUTTER, top = 16.dp, bottom = 24.dp)) {
@@ -733,7 +735,7 @@ private fun SettingsTab(
         HeaderBand("Settings")
         Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 24.dp)) {
             SettingsGroup("Getting payments in") {
-            SettingsRow(
+            if (AUTO_CAPTURE) SettingsRow(
                 title = "Auto-capture",
                 subtitle = if (captureOn) "On. New payments are read from notifications." else "Off. Turn it on to add payments by themselves."
             ) { onMenu(MenuAction.CAPTURE) }

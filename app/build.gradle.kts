@@ -43,6 +43,11 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfigs.findByName("release")?.let { signingConfig = it }
         }
+        // No notification listener, so Play Protect allows installing it from a download.
+        create("lite") {
+            initWith(getByName("release"))
+            versionNameSuffix = "-lite"
+        }
     }
     lint {
         // A lint warning must not block the first upload; the guide lists what to review.
@@ -59,6 +64,7 @@ android {
         jvmTarget = "17"
     }
     buildFeatures {
+        buildConfig = true
         compose = true
     }
     packaging {
